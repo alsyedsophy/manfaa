@@ -1,0 +1,12 @@
+{
+  "app_name": "Manfaa",
+  "welcome": "Welcome to Manfaa",
+  "login": "Login",
+  "register": "Create Account",
+  "continue": "Continue",
+  "cancel": "Cancel",
+  "confirm": "Confirm",
+  "save": "Save",
+  "retry": "Retry",
+  "error": "Something went wrong"
+}

@@ -1,0 +1,25 @@
+# Flutter
+**/mobile/**/.dart_tool/
+**/mobile/**/.flutter-plugins
+**/mobile/**/.flutter-plugins-dependencies
+**/mobile/**/.packages
+**/mobile/**/build/
+**/mobile/**/coverage/
+**/mobile/**/.idea/
+**/mobile/**/.DS_Store
+
+# Laravel
+**/backend/**/vendor/
+**/backend/**/.env
+**/backend/**/.env.*
+!**/backend/**/.env.example
+**/backend/**/storage/logs/*
+**/backend/**/bootstrap/cache/*.php
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+Thumbs.db
+.DS_Store
