@@ -1,44 +1,46 @@
-# Manfaa — System Workflow
+# System Workflow
 
-## Registration
-1. User registers using a phone number.
-2. OTP verification is completed.
-3. User account type is established as Tenant or Owner.
-4. User submits identity verification documents.
-5. Admin reviews the verification.
-6. User gains access to the rental services after approval.
+## 1. Registration & Verification
+1. User registers using phone number and OTP.
+2. User receives one account type: Tenant or Owner.
+3. User submits KYC documents.
+4. Admin approves or rejects the verification.
 
-## Listing Workflow
-1. Owner creates equipment information.
-2. Owner creates a rental listing for the equipment.
-3. Listing is reviewed or managed according to the platform's listing rules.
-4. Available listings are discoverable by tenants.
+## 2. Listing
+1. Owner adds equipment.
+2. Owner creates a rental Listing.
+3. Listing becomes available after required validation.
 
-## Rental Workflow
-1. Tenant selects a listing.
-2. Tenant submits a rental request.
-3. Owner accepts or rejects the request.
-4. Accepted request proceeds to pickup coordination.
-5. Authorized admin documents pickup with photos.
-6. Pickup confirmation activates the rental.
-7. Rental remains active until return is documented and confirmed.
+## 3. Rental & Payment
+1. Tenant submits a Rental Request.
+2. Owner accepts or rejects the request.
+3. After agreement, the backend prepares the payment.
+4. Tenant pays rental fees and security deposit.
+5. Backend verifies payment through the provider.
+6. Rental proceeds to pickup after successful payment.
 
-## Extension Workflow
-1. Tenant requests an extension before or during the permitted extension process.
-2. Owner reviews the request.
-3. Owner approves or rejects it.
-4. If approved, the backend updates the return deadline.
-5. If rejected, the existing deadline remains unchanged.
+## 4. Pickup & Rental
+1. Authorized Admin documents equipment pickup with photos.
+2. Rental becomes Active after pickup confirmation.
+3. Tenant uses the equipment during the rental period.
 
-## Return Workflow
-1. Equipment is returned.
-2. Authorized admin documents return with photos.
-3. Return is confirmed.
-4. Rental is completed.
+## 5. Extension & Return
+1. Tenant may request an extension.
+2. Owner approves or rejects it.
+3. Admin documents equipment return with photos.
+4. Return is reviewed and any damage or delay is handled.
 
-## Overdue Workflow
-1. Tenant receives a reminder before the due date.
-2. Rental reaches its due date without confirmed return.
-3. Tenant receives an overdue notification.
-4. Owner may initiate escalation or complaint handling.
-5. Admin handles the issue through the appropriate management process.
+## 6. Settlement
+1. Backend calculates the final financial settlement.
+2. Platform commission and approved deductions are applied.
+3. Owner payout and Tenant refund are processed as applicable.
+4. Disputes suspend settlement until Admin resolution.
+
+## 7. Cancellation & Delays
+- Cancellation follows the applicable cancellation policy.
+- Overdue rentals trigger reminders and escalation.
+- Financial deductions must follow approved business rules.
+
+## Important
+- Rental completion and financial settlement are separate states.
+- Payment, refund, payout, and failure-handling details belong to `.claude/skills/payment/SKILL.md`.

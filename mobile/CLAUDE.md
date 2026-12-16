@@ -1,11 +1,6 @@
 # Manfaa Mobile Instructions
 
-## Project
-Manfaa is an equipment rental platform.
-
-Mobile application location: `mobile/manfaa_app`
-
-## Technology Stack
+## Technology
 - Flutter
 - Dart
 - Feature-First Clean Architecture
@@ -17,44 +12,68 @@ Mobile application location: `mobile/manfaa_app`
 - Flutter ScreenUtil
 
 ## Architecture
-- Organize code by features.
-- Separate Presentation, Domain, and Data responsibilities.
-- Keep business logic outside Widgets.
-- Follow existing project conventions.
-- Avoid unnecessary abstractions and overengineering.
+Organize the application by features.
 
-## Design
-- Follow the existing Manfaa Figma design.
-- Preserve the turquoise and white visual identity.
-- Support responsive layouts.
-- Support Arabic and English.
-- Support RTL and LTR.
+Each feature should follow the existing separation:
+- Presentation
+- Domain
+- Data
 
-## Backend Integration
-- Laravel REST API is the backend.
-- Use Dio for HTTP communication.
-- Follow the documented API contract.
-- Do not implement authoritative business rules in Flutter.
-- Handle loading, success, empty, and error states.
+Keep shared application functionality inside `core/`.
 
-## Important References
-Consult relevant files in:
-- `../docs/project-overview.md`
-- `../docs/business-rules.md`
-- `../docs/system-workflow.md`
-- `../docs/api-contract.md`
+Avoid unnecessary layers, abstractions, and dependencies.
 
 ## Development Rules
-- Inspect existing code before modifying it.
-- Reuse existing Widgets and utilities.
-- Do not create Screens or Widgets unless requested.
-- Do not add packages without a clear reason.
-- Avoid unrelated changes.
-- Test modified functionality.
+- Use Cubit for feature state management.
+- Use GetIt for dependency injection.
+- Use GoRouter for navigation.
+- Use Dio for API communication.
+- Follow existing naming and folder conventions.
+- Reuse existing shared components.
+- Do not duplicate business logic from the backend.
+- Do not generate screens or widgets unless explicitly requested.
 
-## Skills
-Use the relevant Mobile Skills in:
+## UI & Localization
+- Maintain Manfaa's turquoise and white visual identity.
+- Use light backgrounds and rounded cards.
+- Support Arabic and English.
+- Support RTL and LTR layouts.
+- Use Easy Localization for translations.
+- Use ScreenUtil for responsive sizing.
 
-`.claude/skills/`
+## API Integration
+- Communicate with Laravel through REST APIs.
+- Keep API communication inside the Data layer.
+- Handle loading, success, empty, and error states.
+- Do not assume an API response structure before checking its contract.
+- Handle authentication and authorization failures appropriately.
 
-Also follow the shared project instructions and Skills defined at the repository root.
+## Authentication & Permissions
+The application must respect:
+- Authentication status.
+- Phone verification status.
+- Account type: Tenant or Owner.
+- KYC verification status.
+- Backend authorization responses.
+
+A user cannot switch account type.
+
+## Payments
+- Follow the backend payment workflow.
+- The mobile app initiates the payment experience and displays its status.
+- Never calculate authoritative rental prices, commissions, deposits, or deductions.
+- Never confirm payment success independently.
+- Payment confirmation comes from the backend.
+
+For payment-related development, consult:
+
+`../.claude/skills/payment/SKILL.md`
+
+## Testing
+- Test Cubits and important state transitions.
+- Test repositories and API integration.
+- Test localization and RTL/LTR behavior.
+- Handle network errors and unexpected responses.
+
+## Important
+Do not invent backend behavior or business rules. Consult the project documentation and relevant Skills before implementation.

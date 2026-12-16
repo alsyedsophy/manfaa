@@ -1,27 +1,65 @@
 # Manfaa Backend Instructions
 
-## Project
-Manfaa is an equipment rental platform.
-
-Backend location: `backend/manfaa_api`
-
-## Technology Stack
-- PHP 8.3
+## Technology
 - Laravel 13
+- PHP 8.3
 - MySQL / MariaDB
 - Laravel Sanctum
-- REST API
-- JSON responses
+- RESTful JSON API
 
 ## Architecture
-- Use a modular and maintainable Laravel architecture.
-- Keep responsibilities separated.
-- Follow existing project conventions.
-- Avoid unnecessary abstractions and overengineering.
-- Keep business logic out of Controllers.
+Use a manually organized Modular Monolith.
 
-## Important References
-Before implementation, consult the relevant files:
+Main application areas:
+- Auth
+- Identity Verification
+- Profile
+- Equipment
+- Listings
+- Rental Requests
+- Rentals
+- Payments
+- Complaints
+- Notifications
+- Admin
+
+Avoid:
+- Unnecessary repository patterns.
+- Generic base controllers.
+- Excessive service layers.
+- Unnecessary packages.
+- `nwidart/laravel-modules`.
+
+## Development Rules
+- Keep Controllers focused on HTTP handling.
+- Use Form Requests for validation.
+- Use Policies or middleware for authorization.
+- Use Services when business logic genuinely requires them.
+- Use database transactions for operations requiring atomicity.
+- Use API Resources for consistent responses.
+- Keep business logic out of Controllers.
+- Follow Laravel conventions unless there is a clear reason not to.
+
+## Security
+- Use Sanctum for API authentication.
+- Enforce account type and KYC authorization on the backend.
+- Validate uploaded files.
+- Protect identity documents.
+- Never expose sensitive information.
+- Never trust values or statuses received from Flutter.
+
+## Payments
+- Backend controls all financial calculations.
+- Verify payment provider notifications server-side.
+- Prevent duplicate payment, refund, and payout operations.
+- Keep financial records immutable.
+- Do not mark financial operations successful without provider confirmation.
+- Follow the shared Payment Skill:
+
+`../.claude/skills/payment/SKILL.md`
+
+## Documentation
+Consult the relevant project documentation:
 
 - `../docs/project-overview.md`
 - `../docs/business-rules.md`
@@ -29,27 +67,14 @@ Before implementation, consult the relevant files:
 - `../docs/database-design.md`
 - `../docs/api-contract.md`
 
-## Backend Rules
-- Laravel is the source of truth for business logic.
-- Validate all incoming requests.
-- Enforce authentication and authorization on protected endpoints.
-- Never trust client-provided rental states or prices.
-- Use database transactions when operations require atomicity.
-- Protect sensitive user and identity-verification data.
-- Return consistent JSON responses.
-- Do not expose internal exceptions in production.
+Read the relevant Skill under `backend/.claude/skills/` before implementing a feature.
 
-## Development
-- Inspect existing code before modifying it.
-- Reuse existing implementations where appropriate.
-- Avoid unrelated changes.
-- Explain database changes before implementing them.
-- Test changes before considering a task complete.
-- Work incrementally and report modified files and test results.
+## Testing
+- Write tests for important business rules.
+- Test authorization and validation.
+- Test critical workflows.
+- Test financial operations and duplicate requests.
+- Run relevant tests after modifications.
 
-## Skills
-Use the relevant Backend Skills in:
-
-`.claude/skills/`
-
-Also follow the shared project instructions and Skills defined at the repository root.
+## Important
+Do not introduce new business rules, database structures, API contracts, or dependencies without a clear requirement.

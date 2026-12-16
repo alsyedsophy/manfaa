@@ -1,60 +1,51 @@
-# Manfaa — Database Design Reference
+# Database Design
 
-This document defines the conceptual entities and their responsibilities.
-Detailed migrations and database constraints belong to the backend implementation.
+This document defines the main database entities conceptually. It is not a finalized schema.
 
 ## Core Entities
 
-### User
-Represents a registered platform user.
+| Entity | Responsibility |
+|---|---|
+| User | Authentication and account type |
+| User Profile | Personal information |
+| Identity Verification | KYC documents and review status |
+| Equipment | Physical equipment owned by an Owner |
+| Listing | Equipment rental offer |
+| Rental Request | Tenant's rental request |
+| Rental | Confirmed rental agreement and lifecycle |
+| Pickup Documentation | Pickup confirmation and photos |
+| Return Documentation | Return confirmation and photos |
+| Extension Request | Rental extension requests |
+| Notification | User notifications |
+| Complaint | Disputes and escalations |
 
-Responsibilities:
-- Phone-based identity.
-- Account type.
-- Account status.
-- User profile relationship.
+## Financial Entities
 
-### Profile
-Stores user profile information separately from authentication data.
+| Entity | Responsibility |
+|---|---|
+| Payment | Tenant payment transaction |
+| Financial Ledger Entry | Immutable financial movements |
+| Refund | Money returned to Tenant |
+| Payout | Money transferred to Owner |
+| Settlement | Final rental financial calculation |
 
-### Identity Verification
-Stores submitted identity documents, review status, and verification history.
+## Important Relationships
 
-### Equipment
-Represents the physical equipment owned by an Owner.
+- User has one account type: Tenant or Owner.
+- Owner can own multiple Equipment records.
+- Equipment can have rental Listings.
+- Tenant can submit multiple Rental Requests.
+- An accepted request can lead to a Rental.
+- Rental has pickup and return documentation.
+- Rental can have extension requests and complaints.
+- Rental can have related payments and financial records.
 
-### Listing
-Represents the rental offer associated with equipment.
+## Design Rules
 
-### Rental Request
-Represents a Tenant's request to rent a listing.
+- Use foreign keys and appropriate indexes.
+- Store monetary values as integer minor units (EGP piasters).
+- Preserve financial history; never edit or delete ledger entries.
+- Use explicit statuses for entities with lifecycles.
+- Finalize columns, constraints, and relationships before creating migrations.
 
-### Rental
-Represents an actual rental after the required pickup confirmation.
-
-### Pickup Documentation
-Stores pickup confirmation details and required evidence.
-
-### Return Documentation
-Stores return confirmation details and required evidence.
-
-### Extension Request
-Represents a request to extend an active rental and its approval outcome.
-
-### Notification
-Stores or tracks platform notifications.
-
-### Complaint
-Represents escalations and disputes related to rental operations.
-
-## Design Principles
-- Keep Equipment separate from Listing.
-- Keep Rental Request separate from Rental.
-- Preserve identity-verification review history.
-- Preserve pickup and return evidence.
-- Enforce business-critical state transitions on the backend.
-- Use foreign keys and appropriate constraints to maintain integrity.
-
-## Implementation Note
-This is a conceptual reference, not a finalized ERD.
-The actual schema should be established through reviewed migrations.
+> This is a conceptual model. Do not treat it as a finalized ERD.

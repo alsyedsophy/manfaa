@@ -1,52 +1,46 @@
-# Manfaa — Business Rules
+# Business Rules
 
-## Accounts
-- Users register using their phone number.
-- OTP verification is mandatory.
-- Each user has one account type: Tenant or Owner.
-- Users cannot switch account types after registration.
+## 1. Accounts
+- Each user has exactly one account type: `Tenant` or `Owner`.
+- Account type cannot be changed after registration.
 - Admin accounts are managed separately.
+- Registration uses phone number and OTP verification.
 
-## Identity Verification
-- Identity verification is mandatory for both Tenants and Owners.
-- Required documents:
-  - National ID front image.
-  - National ID back image.
-  - Selfie.
-- Profile photo is separate from identity verification documents.
-- Admin approves or rejects submitted verification.
-- Rejected submissions may be corrected and resubmitted.
-- Verification history must be preserved.
+## 2. Identity Verification (KYC)
+- KYC is mandatory for both Tenants and Owners before using rental services.
+- Required documents: national ID front/back and selfie.
+- Admin reviews and approves or rejects submissions.
+- Rejected users can correct and resubmit their documents.
 
-## Equipment and Listings
-- Equipment represents the physical item.
-- Listing represents the rental offer for that equipment.
-- Equipment and Listing must not be treated as the same entity.
+## 3. Equipment & Listings
+- Equipment represents the physical asset.
+- Listing represents the equipment offered for rent.
+- Each listing belongs to an Owner.
 
-## Rental Requests
-- Tenants submit rental requests.
-- Owners can accept or reject requests.
-- Accepting a request does not start the rental.
+## 4. Rental Lifecycle
+- A Rental Request is separate from a Rental.
+- Owner acceptance does not activate the rental.
+- Rental starts only after documented and confirmed pickup.
+- Authorized Admin documents pickup and return with photos.
 
-## Rental Activation
-- A rental starts only after pickup has been documented and confirmed through the authorized workflow.
-- Rental dates and status must be controlled by the backend.
+## 5. Extensions & Late Returns
+- Tenant can request a rental extension.
+- Owner approves or rejects the request.
+- Rental deadline changes only after approval.
+- Overdue rentals trigger notifications and escalation procedures.
 
-## Pickup and Return
-- Authorized admins document pickup and return.
-- Photo evidence is required for both pickup and return.
-- Documentation must be associated with the relevant rental.
+## 6. Payments & Settlement
+- Manfaa uses an online payment and settlement flow inspired by Khamsat and Mostaql.
+- Tenant pays rental fees and security deposit through the payment provider.
+- Backend calculates and verifies all financial amounts.
+- Payment is confirmed only after verified provider notification.
+- Platform commission, owner payout, deposit refund, and deductions are handled through separate financial records.
+- Disputes can suspend settlement until Admin resolution.
+- Financial records must be immutable and protected against duplicate operations.
 
-## Extensions
-- Tenants may request rental extensions.
-- Owners approve or reject extension requests.
-- The return deadline changes only after approval.
+> Rates, cancellation deductions, damage deductions, late penalties, and provider capabilities remain subject to confirmation. See the Payment Skill.
 
-## Overdue Rentals
-- Tenants receive reminders before the return deadline.
-- A notification is sent when the rental becomes overdue.
-- Owners can initiate an escalation or complaint when equipment is not returned.
-
-## Payments
-- Online payments are outside the current scope.
-- No commission or automatic late-fee system is implemented.
+## 7. General
+- Backend is the source of truth for business rules and application states.
+- Never trust financial values or critical statuses sent by the mobile app.
+- Preserve rental and financial history.

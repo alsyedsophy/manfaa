@@ -1,36 +1,54 @@
-# Manfaa Project Instructions
+# Manfaa – Project Instructions
 
 ## Project Overview
-Manfaa is an equipment rental platform built using Flutter and Laravel.
+Manfaa is an equipment-rental platform connecting equipment Owners with Tenants.
 
-## Repository Structure
-- backend/: Laravel REST API
-- mobile/: Flutter application
-- docs/: Shared project documentation
+The repository contains:
+- `mobile/` – Flutter application.
+- `backend/` – Laravel REST API.
+- `docs/` – Project documentation.
+- `.claude/skills/` – Shared development skills.
 
 ## General Rules
-- Follow the existing architecture.
-- Avoid overengineering.
-- Do not introduce dependencies without approval.
-- Do not modify confirmed business rules.
-- Do not make assumptions about unresolved requirements.
-- Keep changes focused on the requested task.
+- Follow the existing project structure.
+- Keep implementations simple and maintainable.
+- Avoid unnecessary abstractions and dependencies.
+- Do not invent business requirements.
+- Do not modify unrelated features.
+- Do not generate screens or widgets unless explicitly requested.
+- Explain important changes and list modified files.
 
 ## Documentation
-Read relevant documents from docs/ before implementation.
+Before implementing a feature:
+1. Read the relevant documentation in `docs/`.
+2. Read the relevant Skill in `.claude/skills/`.
+3. Check the corresponding application instructions in `backend/CLAUDE.md` or `mobile/CLAUDE.md`.
 
-## Backend
-Follow backend/CLAUDE.md.
+## Business Rules
+- Each regular user has exactly one account type: Tenant or Owner.
+- Account type cannot be changed after registration.
+- Registration uses phone number and OTP.
+- KYC approval is required before using rental services.
+- Rental becomes Active only after documented pickup.
+- Backend is the source of truth for business rules and application states.
+- Manfaa includes online payments and financial settlements.
 
-## Mobile
-Follow mobile/CLAUDE.md.
+## Development Principles
+- Validate all critical operations on the backend.
+- Never trust client-provided financial values or payment status.
+- Protect user data and financial operations.
+- Preserve important historical records.
+- Handle errors consistently.
+- Test changes before considering them complete.
 
-## Skills
-Use relevant Skills when their descriptions match the task.
+## Payment
+For payment, refunds, payouts, commissions, and settlements, follow:
 
-## Task Execution
-- Inspect existing code before modifying it.
-- Plan substantial tasks.
-- Implement only the requested scope.
-- Run relevant tests.
-- Report changes and test results.
+`.claude/skills/payment/SKILL.md`
+
+Never assume unapproved financial rules or unsupported provider capabilities.
+
+## Git
+- Do not commit or push unless explicitly requested.
+- Do not switch branches or overwrite user changes without permission.
+- Keep changes focused on the requested task.

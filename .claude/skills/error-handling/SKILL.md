@@ -1,56 +1,65 @@
----
-name: error-handling
-description: Use when implementing, modifying, or reviewing error handling across Manfaa backend and mobile applications.
----
+# Error Handling Skill
 
-# Manfaa Error Handling
+## Purpose
+Define common error-handling principles across Manfaa Mobile and Backend.
 
-## General Principles
-
-- Handle errors explicitly.
-- Never silently ignore unexpected errors.
-- Never expose internal implementation details to users.
-- Keep error handling consistent across the system.
-- Distinguish expected failures from unexpected exceptions.
-- Preserve useful debugging information without exposing sensitive data.
+## General Rules
+- Handle expected errors explicitly.
+- Never silently ignore failures.
+- Never expose stack traces, internal exceptions, secrets, or sensitive data to users.
+- Use clear and meaningful error messages.
+- Keep error handling consistent across the project.
+- Log unexpected failures safely for debugging.
 
 ## Error Categories
-
-Handle errors according to their nature:
-
+Recognize and handle:
 - Validation errors.
 - Authentication errors.
 - Authorization errors.
 - Resource not found.
 - Business rule violations.
-- Network errors.
-- Server errors.
-- Unexpected application errors.
+- Network and connection failures.
+- Database failures.
+- External service failures.
+- Unexpected internal errors.
 
-## Responsibilities
+## API Error Responses
+- Use appropriate HTTP status codes.
+- Keep API error responses consistent.
+- Return field-level validation errors when applicable.
+- Do not expose internal implementation details.
+- Avoid returning sensitive information in error messages.
 
-### Backend
-- Validate incoming requests.
-- Enforce business rules.
-- Return appropriate HTTP status codes.
-- Return consistent JSON error responses.
-- Log unexpected exceptions safely.
+## Important Business Errors
+Handle these cases explicitly:
+- Invalid account type or unauthorized role.
+- Incomplete or rejected identity verification.
+- Unavailable equipment or listing.
+- Invalid rental state transitions.
+- Unauthorized pickup or return documentation.
+- Rejected or expired extension requests.
+- Failed payment verification.
+- Duplicate payment notifications.
+- Failed refunds or payouts.
+- Disputed rentals and suspended settlements.
 
-### Mobile
-- Handle API and network failures.
-- Map technical errors into application failures.
-- Display understandable messages.
-- Provide appropriate retry behavior when possible.
-- Never expose raw technical exceptions to users.
+## Reliability
+- Use database transactions for related operations.
+- Make retryable operations safe against duplicate execution.
+- Use idempotency where repeated requests could cause duplicate effects.
+- Do not mark an operation successful before its required confirmation.
+- Preserve financial and workflow records needed for auditing.
 
-## Important Rules
+## Logging
+- Log unexpected errors with sufficient debugging context.
+- Never log passwords, OTP codes, access tokens, payment secrets, or full sensitive identity documents.
+- Use appropriate log levels.
+- Avoid exposing internal logs to mobile clients.
 
-- Do not treat every error as a generic failure.
-- Do not expose stack traces or sensitive information.
-- Do not hide errors that require user action.
-- Do not retry operations automatically when doing so could create duplicate actions.
-- Preserve error context during error mapping.
+## Platform-Specific Rules
+Follow the corresponding platform Skill for implementation details:
+- Backend: `backend/.claude/skills/error-handling/SKILL.md`
+- Mobile: `mobile/.claude/skills/error-handling/SKILL.md`
 
-## Completion
-
-Verify that errors are handled consistently across affected layers.
+## Important
+Error handling must protect user data, preserve system consistency, and allow recoverable failures to be handled safely.

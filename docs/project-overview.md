@@ -1,45 +1,58 @@
-# Manfaa — Project Overview
+# Manfaa – Project Overview
 
 ## Project Description
-Manfaa is an equipment rental platform connecting equipment owners with tenants through a mobile application.
+Manfaa is an equipment-rental platform connecting equipment Owners with Tenants through a mobile application.
 
-The platform enables equipment owners to publish rental listings and tenants to discover equipment, submit rental requests, and manage their rentals.
+## Technology Stack
 
-## System Components
-- Mobile Application: Flutter
-- Backend: Laravel REST API
-- Database: MySQL
-- Authentication: Laravel Sanctum
-- Repository: Single repository containing mobile and backend projects.
+### Mobile
+- Flutter / Dart
+- Feature-First Clean Architecture
+- Cubit / Bloc
+- GetIt
+- GoRouter
+- Dio
+- Easy Localization
 
-## User Roles
-- Tenant
-- Owner
-- Admin
+### Backend
+- Laravel REST API
+- PHP
+- MySQL
+- Laravel Sanctum
 
-Each registered user has exactly one account type: Tenant or Owner.
+## User Types
+- Tenant: searches for equipment and rents it.
+- Owner: manages equipment and rental listings.
+- Admin: manages verification, rental documentation, disputes, and administrative operations.
 
-## Core Modules
+Each regular user has exactly one account type: Tenant or Owner.
+
+## Main Modules
 - Authentication
-- Identity Verification (KYC)
 - User Profiles
+- Identity Verification (KYC)
 - Equipment
 - Listings
 - Rental Requests
 - Rentals
-- Pickup and Return Documentation
-- Rental Extensions
-- Notifications
+- Pickup & Return
+- Extensions
+- Payments & Settlements
 - Complaints
-- Admin Management
-
-## Business Scope
-- Online rental management.
-- No online payment integration in the current scope.
-- No commission calculation.
-- No automatic late fees.
+- Notifications
+- Administration
 
 ## Architecture
-- Backend: Laravel modular organization with clear separation of responsibilities.
-- Mobile: Feature-First Clean Architecture.
-- Backend is the source of truth for business rules and rental state transitions.
+- Mobile and Backend are separate applications in one repository.
+- Backend owns business rules, validation, authorization, and financial calculations.
+- Mobile communicates with the backend through REST APIs.
+- Keep features modular and avoid unnecessary complexity.
+
+## Development References
+- `docs/business-rules.md`
+- `docs/system-workflow.md`
+- `docs/database-design.md`
+- `docs/api-contract.md`
+- `.claude/skills/`
+
+Read the relevant Skill before implementing a feature.

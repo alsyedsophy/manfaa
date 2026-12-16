@@ -1,66 +1,53 @@
-# Manfaa — API Contract
+# API Contract
 
-## General
-- Backend exposes a REST API.
-- API responses use JSON.
+## General Rules
+
+- Backend exposes a RESTful JSON API.
 - Authentication uses Laravel Sanctum.
-- Protected endpoints require valid authentication.
-- Authorization must verify the user's account type and permissions.
-- Validation and business rules are enforced by the backend.
+- Protected endpoints require authentication.
+- Every endpoint must validate its input.
+- Authorization must be checked on the backend.
+- Responses must use consistent JSON structures.
+- Never trust client-provided prices, payment status, or rental status.
 
-## API Responsibilities
+## Main API Modules
 
-### Authentication
-- Phone registration.
-- OTP verification.
-- Login.
-- Logout.
-- Authenticated user information.
+| Module | Responsibility |
+|---|---|
+| Authentication | Registration, OTP, login, logout |
+| Profile | User information |
+| Identity Verification | KYC submission and status |
+| Equipment | Equipment management |
+| Listings | Rental offers |
+| Rental Requests | Creating and managing requests |
+| Rentals | Rental lifecycle |
+| Pickup & Return | Documentation and confirmation |
+| Extensions | Extension requests and decisions |
+| Payments | Payment initiation and verification |
+| Settlements | Financial calculations and settlement |
+| Refunds & Payouts | Financial transfers |
+| Complaints | Disputes and escalations |
+| Notifications | User notifications |
+| Admin | Administrative operations |
 
-### Identity Verification
-- Submit identity documents.
-- Retrieve verification status.
-- Resubmit rejected verification.
-- Admin review and decision.
+## API Design Rules
 
-### Profiles
-- Retrieve profile.
-- Update permitted profile fields.
-
-### Equipment and Listings
-- Create and manage equipment.
-- Create and manage rental listings.
-- Browse and retrieve listings.
-
-### Rental Requests
-- Submit rental request.
-- Retrieve requests.
-- Owner acceptance or rejection.
-
-### Rentals
-- Retrieve rental details.
-- Track rental status.
-- Request extensions.
-- Approve or reject extensions.
-
-### Pickup and Return
-- Record pickup evidence.
-- Confirm pickup.
-- Record return evidence.
-- Confirm return.
-
-### Notifications and Complaints
-- Retrieve notifications.
-- Mark notifications as read.
-- Submit or manage complaints according to authorization.
-
-## Response Expectations
-- Use consistent success and error response structures.
+- Keep business logic outside Controllers.
+- Use Form Requests or equivalent validation.
+- Apply policies or middleware for authorization.
+- Use database transactions for operations that require atomicity.
 - Return appropriate HTTP status codes.
-- Return field-level validation errors.
-- Never expose internal exception details in production responses.
+- Protect sensitive information.
+- Make payment and webhook operations idempotent.
 
-## Contract Maintenance
-Endpoint paths, request payloads, response schemas, and status codes should be documented here as they are implemented and reviewed.
+## Documentation Requirements
 
-Do not invent endpoint details before implementation decisions are finalized.
+When implementing an endpoint, document:
+- HTTP method and route.
+- Authentication requirements.
+- Required permissions.
+- Request parameters and validation.
+- Success response.
+- Possible error responses.
+
+> Do not invent routes or payload structures before the relevant feature is designed.

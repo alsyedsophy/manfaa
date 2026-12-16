@@ -1,40 +1,84 @@
----
-name: system-workflow
-description: Use when implementing or modifying workflows involving Tenant, Owner, Admin, equipment listings, rental requests, rentals, pickup, return, extensions, or complaints.
----
+# System Workflow Skill
 
-# Manfaa System Workflow
+## Purpose
+Ensure that new features follow Manfaa's complete business workflows without breaking existing processes.
 
-Before implementing a workflow:
+Before implementing or changing a workflow, review:
+- `docs/system-workflow.md`
+- `docs/business-rules.md`
 
-1. Read `docs/system-workflow.md`.
-2. Identify the current stage of the operation.
-3. Identify the actor responsible for the next action.
-4. Identify the conditions required to move to the next stage.
-5. Ensure the backend controls and validates the transition.
+## Main Workflows
 
-## Workflow Principles
+### 1. Registration
+1. User registers using a phone number.
+2. OTP verification is completed.
+3. User has one account type: Tenant or Owner.
+4. User completes the required profile information.
 
-- Do not skip workflow stages.
-- Do not activate a rental before confirmed pickup.
-- Do not consider an accepted request an active rental.
-- Do not update rental deadlines before extension approval.
-- Do not complete a rental before confirmed return.
-- Do not allow users to perform actions outside their permissions.
+### 2. Identity Verification
+1. User submits the required identity documents.
+2. Backend stores the submission.
+3. Admin reviews the submission.
+4. Admin approves or rejects it.
+5. Rejected submissions can be corrected and resubmitted.
 
-## Cross-Platform Consistency
+### 3. Equipment Listing
+1. Owner creates an Equipment record.
+2. Owner creates a Listing for the equipment.
+3. Backend validates ownership and listing information.
+4. Listing becomes available according to its status.
 
-The mobile application must reflect the backend workflow.
+### 4. Rental Request
+1. Tenant selects an available Listing.
+2. Tenant submits a Rental Request.
+3. Owner reviews the request.
+4. Owner accepts or rejects it.
+5. Acceptance alone does not activate a Rental.
 
-- Flutter must not independently determine authoritative rental states.
-- Laravel is responsible for validating operations and state transitions.
-- Mobile screens and actions must respect the permissions and statuses returned by the backend.
+### 5. Payment
+1. Backend prepares the required financial amounts.
+2. Tenant completes the payment process.
+3. Backend verifies the provider's payment confirmation.
+4. Rental proceeds only after the required payment conditions are satisfied.
 
-## Workflow Changes
+Refer to `.claude/skills/payment/SKILL.md` for payment-specific implementation.
 
-When a requested change affects an existing workflow:
+### 6. Pickup
+1. Equipment pickup is arranged.
+2. Authorized Admin documents the pickup.
+3. Required photos and confirmation are recorded.
+4. Rental becomes active after pickup is confirmed.
 
-- Identify affected stages.
-- Identify affected user roles.
-- Identify affected backend and mobile features.
-- Explain the impact before making broad changes.
+### 7. Extension
+1. Tenant submits an extension request.
+2. Owner approves or rejects it.
+3. Backend updates the deadline only after approval.
+4. Relevant parties receive notifications.
+
+### 8. Return and Settlement
+1. Equipment is returned.
+2. Authorized Admin documents its condition and return photos.
+3. Return is confirmed.
+4. Backend determines the applicable settlement.
+5. Required deductions, refunds, and payouts are processed according to approved rules.
+
+Return completion and financial settlement completion are separate states.
+
+### 9. Delayed Return
+1. Tenant receives a reminder before the deadline.
+2. Backend identifies overdue rentals.
+3. Relevant parties receive notifications.
+4. Owner can initiate the established escalation workflow.
+5. Any financial deduction must follow an approved rule.
+
+## Workflow Implementation Rules
+- Do not skip required workflow stages.
+- Validate every state transition on the backend.
+- Prevent invalid or unauthorized transitions.
+- Keep workflow status changes consistent and traceable.
+- Use database transactions when multiple related records must change together.
+- Handle duplicate requests safely.
+- Notify relevant users after successful state changes.
+
+## Important
+Do not invent new workflow stages or change existing business behavior without reviewing the documentation and confirming the impact.
